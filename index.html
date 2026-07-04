@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller de Oración Fuerte Duro Torpe de Cookie</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: 'Georgia', serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #fff;
+  }
+  
+  .container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 650px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    line-height: 1.3;
+  }
+  
+  .subtitle {
+    font-style: italic;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    font-size: 1em;
+  }
+  
+  .cookie-emoji {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    display: block;
+  }
+  
+  input[type="text"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+    font-family: inherit;
+  }
+  
+  input[type="text"]:focus {
+    outline: 3px solid #ffd700;
+  }
+  
+  button {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #333;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.1em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    font-family: inherit;
+  }
+  
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  .verse-card {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 25px 0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.6s ease;
+  }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  
+  .verse-reference {
+    font-weight: bold;
+    color: #764ba2;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    display: block;
+  }
+  
+  .verse-text {
+    font-size: 1.15em;
+    line-height: 1.6;
+    font-style: italic;
+    color: #444;
+  }
+  
+  .verse-text .name {
+    color: #d63384;
+    font-weight: bold;
+    font-style: normal;
+  }
+  
+  .greeting {
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    color: #ffd700;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.4);
+  }
+  
+  .hidden { display: none; }
+  
+  .footer-note {
+    margin-top: 25px;
+    font-size: 0.9em;
+    opacity: 0.85;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Pantalla inicial: pedir nombre -->
+  <div id="nameScreen">
+    <span class="cookie-emoji">🍪 ✝️ 🙏</span>
+    <h1>Taller de Oración<br>Fuerte, Duro, Torpe<br>de Cookie</h1>
+    <p class="subtitle">Un recuerdo especial para ti</p>
+    <input type="text" id="nameInput" placeholder="Escribe tu nombre aquí..." maxlength="30">
+    <br>
+    <button onclick="showVerse()">Recibir mi mensaje ✨</button>
+  </div>
+
+  <!-- Pantalla del versículo -->
+  <div id="verseScreen" class="hidden">
+    <span class="cookie-emoji">🍪</span>
+    <p class="greeting">Hola, <span id="displayName"></span> 👋</p>
+    <div class="verse-card">
+      <span class="verse-reference" id="verseRef"></span>
+      <p class="verse-text" id="verseText"></p>
+    </div>
+    <button onclick="newVerse()">Otro mensaje para mí 🔄</button>
+    <p class="footer-note">Recuerdo del Taller de Oración Fuerte, Duro, Torpe de Cookie</p>
+  </div>
+</div>
+
+<script>
+  const versiculos = [
+    {
+      ref: "Isaías 43:1",
+      text: '"No temas, porque yo te he rescatado; te he llamado por tu nombre, [NOMBRE]; tú eres mío."'
+    },
+    {
+      ref: "Jeremías 31:3",
+      text: '"Con amor eterno te he amado, [NOMBRE]; por eso te he prolongado mi misericordia."'
+    },
+    {
+      ref: "Jeremías 1:5",
+      text: '"Antes de formarte en el vientre materno, yo te conocía, [NOMBRE], y antes de que nacieras, te consagré."'
+    },
+    {
+      ref: "Isaías 43:4",
+      text: '"Porque a mis ojos, [NOMBRE], eres de gran precio, eres digno de honra, y yo te amo."'
+    },
+    {
+      ref: "Jeremías 29:11",
+      text: '"Porque yo sé muy bien los planes que tengo para ti, [NOMBRE] —afirma el Señor—, planes de bienestar y no de calamidad, para darte un futuro y una esperanza."'
+    },
+    {
+      ref: "Mateo 11:28",
+      text: '"Ven a mí, [NOMBRE], si estás cansado y llevado por cargas pesadas, y yo te daré descanso."'
+    },
+    {
+      ref: "Sofonías 3:17",
+      text: '"El Señor tu Dios está en medio de ti, [NOMBRE]... se gozará sobre ti con alegría, callará de amor, se regocijará sobre ti con cánticos."'
+    },
+    {
+      ref: "Juan 15:16",
+      text: '"No me elegiste tú a mí, [NOMBRE], sino que yo te elegí a ti, y te he puesto para que vayas y lleves fruto."'
+    },
+    {
+      ref: "Isaías 49:16",
+      text: '"Mira, [NOMBRE], en las palmas de mis manos te tengo grabada; delante de mí están siempre tus muros."'
+    },
+    {
+      ref: "Juan 3:16",
+      text: '"Porque tanto amó Dios al mundo que dio a su Hijo único, para que si tú, [NOMBRE], crees en Él, no te pierdas, sino que tengas vida eterna."'
+    },
+    {
+      ref: "Romanos 5:8",
+      text: '"Pero Dios demuestra su amor para contigo, [NOMBRE], en esto: en que cuando todavía eras pecador, Cristo murió por ti."'
+    },
+    {
+      ref: "Romanos 8:31",
+      text: '"¿Qué diremos frente a esto? Si Dios está a tu favor, [NOMBRE], ¿quién podrá estar en contra de ti?"'
+    },
+    {
+      ref: "Gálatas 2:20",
+      text: '"El Hijo de Dios te amó, [NOMBRE], y se entregó a sí mismo por ti."'
+    },
+    {
+      ref: "Josué 1:9",
+      text: '"¡Escucha bien lo que te ordeno, [NOMBRE]! Sé fuerte y valiente. No temas ni te acobardes, porque el Señor tu Dios estará contigo dondequiera que vayas."'
+    },
+    {
+      ref: "Romanos 8:38-39",
+      text: '"Estoy convencido de que nada —ni la muerte ni la vida, ni lo presente ni lo por venir— podrá separarte a ti, [NOMBRE], del amor de Dios que es en Cristo Jesús Señor nuestro."'
+    },
+    {
+      ref: "Efesios 2:10",
+      text: '"Porque tú, [NOMBRE], eres hechura de Dios, creado en Cristo Jesús para buenas obras, las cuales Dios preparó de antemano para que anduvieses en ellas."'
+    },
+    {
+      ref: "Salmo 139:13-14",
+      text: '"Tú creaste mis entrañas; me formaste en el vientre de mi madre. Te alabo, [NOMBRE], porque eres una creación admirable; tus obras son maravillosas, y esto lo sabes muy bien."'
+    },
+    {
+      ref: "Isaías 41:10",
+      text: '"No temas, porque yo estoy contigo, [NOMBRE]; no te angusties, porque yo soy tu Dios. Te fortaleceré y te ayudaré; te sostendré con la diestra de mi justicia."'
+    },
+    {
+      ref: "1 Juan 3:1",
+      text: '"¡Mira qué gran amor te ha manifestado el Padre, [NOMBRE], para que seas llamado hijo de Dios! ¡Y lo eres!"'
+    }
+  ];
+
+  let nombreUsuario = "";
+  let ultimoIndice = -1;
+
+  function showVerse() {
+    const input = document.getElementById("nameInput").value.trim();
+    if (input === "") {
+      alert("Por favor, escribe tu nombre 🙏");
+      return;
+    }
+    nombreUsuario = input.charAt(0).toUpperCase() + input.slice(1).toLowerCase();
+    document.getElementById("displayName").textContent = nombreUsuario;
+    document.getElementById("nameScreen").classList.add("hidden");
+    document.getElementById("verseScreen").classList.remove("hidden");
+    mostrarVersiculoAleatorio();
+  }
+
+  function mostrarVersiculoAleatorio() {
+    let indice;
+    // Evitar repetir el mismo versículo dos veces seguidas
+    do {
+      indice = Math.floor(Math.random() * versiculos.length);
+    } while (indice === ultimoIndice && versiculos.length > 1);
+    ultimoIndice = indice;
+
+    const v = versiculos[indice];
+    document.getElementById("verseRef").textContent = v.ref;
+    const textoConNombre = v.text.replace(/\[NOMBRE\]/g, 
+      '<span class="name">' + nombreUsuario + '</span>');
+    document.getElementById("verseText").innerHTML = textoConNombre;
+  }
+
+  function newVerse() {
+    const card = document.querySelector(".verse-card");
+    card.style.animation = "none";
+    // Forzar reflow
+    void card.offsetWidth;
+    card.style.animation = "slideIn 0.6s ease";
+    mostrarVersiculoAleatorio();
+  }
+
+  // Permitir enviar con Enter
+  document.getElementById("nameInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") showVerse();
+  });
+</script>
+
+</body>
+</html>
